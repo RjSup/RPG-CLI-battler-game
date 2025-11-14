@@ -1,0 +1,18 @@
+{
+  "name": "rpgbattlesim",
+  "version": "1.0.0",
+  "main": "dist/Main.js",
+  "scripts": {
+    "build": "tsc",
+    "start": "node dist/Main.js"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "description": "",
+  "devDependencies": {
+    "@types/node": "^24.10.1",
+    "ts-node": "^10.9.2",
+    "typescript": "^5.9.3"
+  }
+}
