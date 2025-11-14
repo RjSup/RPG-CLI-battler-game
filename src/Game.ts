@@ -2,6 +2,7 @@ import { Character } from "./Character";
 import { Warrior } from "./Warrior";
 import { Enemy } from "./Enemy";
 import { ask, closeInput } from "./Input";
+import { Combat } from "./Combat";
 
 export class Game {
     public currentIndex: number = 0;
@@ -49,6 +50,24 @@ export class Game {
                     // otherwise enter battle loop
                     console.log(`Entering battle ${this.currentIndex + 1} of ${this.enemyArena.length}`);
 
+                    const enemy = this.enemyArena[this.currentIndex];
+
+
+                    const battle = new Combat(this.charOne, enemy);
+                    const result = await battle.battleLoop();
+
+                    // false player died end game
+                    if(!result) {
+                        console.log("Game Over. You have been defeated.");
+                        this.isRunning = false;
+                        break;
+                    }
+
+                    // player won level up and next enemy
+                    this.charOne.levelUp();
+                    console.log("Preparing next enemy...\n");
+
+                    this.currentIndex += 1;
                     break;
                 
                 // - PLAYER & ENEMY STATS
@@ -66,7 +85,6 @@ export class Game {
                     break;
 
                 // - QUIT
-
                 case 3:
                     console.log("Quitting game...");
                     this.isRunning = false;
@@ -76,7 +94,6 @@ export class Game {
                     console.log("Invalid input - try again");
 
             }
-
         }
 
         closeInput();

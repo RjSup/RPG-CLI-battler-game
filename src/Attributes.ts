@@ -13,7 +13,7 @@ export function warriorDef(level: number): number {
 
 // enemy attributes
 export function enemyHp(level: number): number {
-    return 250 + level * 5;
+    return 100 + level * 5;
 }
 
 export function enemyAtk(level: number): number {

@@ -51,7 +51,14 @@ export class Character {
         return this.isAlive;
     }
 
+    public getIsDefending(): boolean {
+        return this.isDefending
+    }
+
     // setters - dont need they ar set by constructor
+    public setDefending(isDefening: boolean) {
+        this.isDefending = isDefening;
+    }
     
     public takeDmg(damage: number) {
         // if already dead
@@ -89,6 +96,13 @@ export class Character {
         }
 
         console.log(`${this._name} defended ${attacker}'s attack`);
+    }
+
+    public levelUp() {
+        // increase level by 1
+        this._level += 1;
+    
+        console.log(`${this._name} has leveled up to level ${this._level}!`);
     }
 
     public printStats(): string {
