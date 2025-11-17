@@ -52,7 +52,6 @@ export class Game {
 
                     const enemy = this.enemyArena[this.currentIndex];
 
-
                     const battle = new Combat(this.charOne, enemy);
                     const result = await battle.battleLoop();
 
